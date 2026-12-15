@@ -34,7 +34,7 @@ export function NavMain({
                 render={<Link href={item.url as Route} />}
                 tooltip={item.title}
               >
-                {item.icon && <item.icon className="text-foreground/80" />}
+                {item.icon && <item.icon className="text-foreground/70" />}
                 <span>{item.title}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
