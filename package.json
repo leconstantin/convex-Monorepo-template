@@ -4,9 +4,11 @@
   "private": true,
   "scripts": {
     "build": "turbo build",
+    "build:admin": "turbo build --filter=admin",
     "build:web": "turbo build --filter=web",
     "check": "ultracite check",
     "dev": "turbo dev",
+    "dev:admin": "turbo run dev --filter=admin",
     "dev:web": "turbo run dev --filter=web",
     "fix": "ultracite fix",
     "format": "turbo format",

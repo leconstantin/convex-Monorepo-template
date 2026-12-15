@@ -6,6 +6,7 @@ import { ConvexQueryCacheProvider } from "convex-helpers/react/cache/provider";
 import type { Metadata } from "next";
 import Providers from "@/components/providers";
 import { ConvexClientProvider } from "@/components/providers/convex-client-provider";
+import { siteConfig } from "@/config/site";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -15,7 +16,48 @@ const fontMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Tasks",
+  alternates: {
+    canonical: "/",
+  },
+  authors: [
+    {
+      name: "Lecon",
+      url: "https://founder.rathon-rw.com",
+    },
+  ],
+  creator: "Lecon",
+  description: siteConfig.description,
+  icons: {
+    icon: "/favicon.ico",
+  },
+  keywords: siteConfig.keywords,
+  metadataBase: new URL(siteConfig.url),
+  openGraph: {
+    description: siteConfig.description,
+    images: [
+      {
+        alt: siteConfig.name,
+        height: 630,
+        url: `${siteConfig.ogImage}`,
+        width: 1200,
+      },
+    ],
+    locale: "en_US",
+    siteName: siteConfig.name,
+    title: siteConfig.name,
+    type: "website",
+  },
+  title: {
+    default: `${siteConfig.name}`,
+    template: `%s - ${siteConfig.name}`,
+  },
+  twitter: {
+    card: "summary_large_image",
+    creator: "@lecon",
+    description: siteConfig.description,
+    images: [`${siteConfig.ogImage}`],
+    title: `${siteConfig.name}`,
+  },
 };
 export default function RootLayout({
   children,

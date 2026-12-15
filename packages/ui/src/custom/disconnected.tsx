@@ -1,7 +1,7 @@
 "use client";
 
+import { useOnlineStatus } from "@workspace/ui/hooks/is-offline";
 import { LoaderIcon } from "lucide-react";
-import { useOnlineStatus } from "@/hooks/is-offline";
 
 export default function Disconnected() {
   const isOnline = useOnlineStatus();

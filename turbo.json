@@ -22,6 +22,9 @@
     },
     "web#dev": {
       "with": ["@v1/backend#dev"]
+    },
+    "admin#dev": {
+      "with": ["@v1/backend#dev"]
     }
   }
 }
