@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 import Providers from "@/components/providers";
 import { ConvexClientProvider } from "@/components/providers/convex-client-provider";
 import { siteConfig } from "@/config/site";
+import { getToken } from "@/lib/auth-server";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -59,11 +60,12 @@ export const metadata: Metadata = {
     title: `${siteConfig.name}`,
   },
 };
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const token = await getToken();
   return (
     <html
       className={cn(
@@ -77,7 +79,7 @@ export default function RootLayout({
     >
       <body>
         <Providers>
-          <ConvexClientProvider>
+          <ConvexClientProvider initialToken={token}>
             <ConvexQueryCacheProvider>{children}</ConvexQueryCacheProvider>
           </ConvexClientProvider>
         </Providers>
