@@ -19,6 +19,9 @@
     "dev": {
       "cache": false,
       "persistent": true
+    },
+    "web#dev": {
+      "with": ["@v1/backend#dev"]
     }
   }
 }

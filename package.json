@@ -4,16 +4,23 @@
   "private": true,
   "scripts": {
     "build": "turbo build",
+    "build:web": "turbo build --filter=web",
+    "check": "ultracite check",
     "dev": "turbo dev",
-      "dev:web": "turbo run dev --filter=web",
-    "lint": "turbo lint",
+    "dev:web": "turbo run dev --filter=web",
+    "fix": "ultracite fix",
     "format": "turbo format",
+    "lint": "turbo lint",
+    "prepare": "lefthook install",
     "typecheck": "turbo typecheck"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.9",
     "@workspace/typescript-config": "workspace:*",
+    "lefthook": "^2.3.2",
     "turbo": "^2.11.13",
-    "typescript": "^5"
+    "typescript": "^5",
+    "ultracite": "8.3.2"
   },
   "packageManager": "pnpm@11.25.0",
   "engines": {
