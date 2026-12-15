@@ -8,6 +8,8 @@
  * @module
  */
 
+import type * as admin_employees_m from "../admin/employees/m.js";
+import type * as admin_employees_q from "../admin/employees/q.js";
 import type * as auth_comp from "../auth/comp.js";
 import type * as auth_email from "../auth/email.js";
 import type * as auth_index from "../auth/index.js";
@@ -19,7 +21,7 @@ import type * as emails_verifyEmail from "../emails/verifyEmail.js";
 import type * as emails_verifyOTP from "../emails/verifyOTP.js";
 import type * as emails_welcomeEmail from "../emails/welcomeEmail.js";
 import type * as http from "../http.js";
-import type * as tasks from "../tasks.js";
+import type * as web_employees_q from "../web/employees/q.js";
 
 import type {
   ApiFromModules,
@@ -28,6 +30,8 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  "admin/employees/m": typeof admin_employees_m;
+  "admin/employees/q": typeof admin_employees_q;
   "auth/comp": typeof auth_comp;
   "auth/email": typeof auth_email;
   "auth/index": typeof auth_index;
@@ -39,7 +43,7 @@ declare const fullApi: ApiFromModules<{
   "emails/verifyOTP": typeof emails_verifyOTP;
   "emails/welcomeEmail": typeof emails_welcomeEmail;
   http: typeof http;
-  tasks: typeof tasks;
+  "web/employees/q": typeof web_employees_q;
 }>;
 
 /**

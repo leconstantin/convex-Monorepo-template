@@ -30,6 +30,13 @@ export function NewPasswordForm() {
       setLoading(true);
       const token = new URLSearchParams(window.location.search).get("token");
       if (!token) {
+        toast.add({
+          description:
+            "This password reset link is invalid. Request a new reset link.",
+          title: "Invalid reset link",
+          type: "error",
+        });
+        setLoading(false);
         return;
       }
 
@@ -41,15 +48,17 @@ export function NewPasswordForm() {
 
         if (error) {
           toast.add({
-            description: error.message || "Invali password",
-            title: "Error",
+            description: error.message || "Unable to reset your password.",
+            title: "Password reset failed",
+            type: "error",
           });
           return;
         }
 
         toast.add({
-          description: "You have successfully reset password.",
-          title: "Success",
+          description: "Your password was reset successfully.",
+          title: "Password updated",
+          type: "success",
         });
         router.push("/login");
       } catch (error) {
@@ -58,7 +67,8 @@ export function NewPasswordForm() {
             error instanceof Error
               ? error.message
               : "Something went wrong. Please try again.",
-          title: "Unsuccesful",
+          title: "Password reset failed",
+          type: "error",
         });
       } finally {
         setLoading(false);

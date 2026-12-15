@@ -48,7 +48,8 @@ export function EmailSignUp() {
           toast.add({
             description:
               "Please choose a password that has not been compromised",
-            title: "Error",
+            title: "Choose a safer password",
+            type: "error",
           });
           return;
         }
@@ -64,14 +65,16 @@ export function EmailSignUp() {
         if (error) {
           toast.add({
             description: error.message || "Unable to create your account.",
-            title: "Error",
+            title: "Unable to create account",
+            type: "error",
           });
           return;
         }
 
         toast.add({
           description: "You have successfully signed up.",
-          title: "Success",
+          title: "Account created",
+          type: "success",
         });
 
         router.push(`/signup/email?email=${encodeURIComponent(value.email)}`);
@@ -81,7 +84,8 @@ export function EmailSignUp() {
             error instanceof Error
               ? error.message
               : "Something went wrong. Please try again.",
-          title: "Unsuccessful",
+          title: "Sign-up failed",
+          type: "error",
         });
       } finally {
         setLoading(false);

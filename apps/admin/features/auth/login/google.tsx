@@ -26,7 +26,8 @@ export function GoogleSignIn() {
           setIsLoading(false);
           toast.add({
             description: ctx.error.message,
-            title: "Error",
+            title: "Google sign-in failed",
+            type: "error",
           });
         },
         onRequest: () => {

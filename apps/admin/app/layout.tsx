@@ -1,9 +1,8 @@
-import { Geist_Mono, Inter } from "next/font/google";
-
 import "@workspace/ui/globals.css";
 import { cn } from "@workspace/ui/lib/utils";
 import { ConvexQueryCacheProvider } from "convex-helpers/react/cache/provider";
 import type { Metadata } from "next";
+import { Geist_Mono, Inter } from "next/font/google";
 import Providers from "@/components/providers";
 import { ConvexClientProvider } from "@/components/providers/convex-client-provider";
 import { siteConfig } from "@/config/site";
@@ -15,7 +14,6 @@ const fontMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
 });
-
 export const metadata: Metadata = {
   alternates: {
     canonical: "/",

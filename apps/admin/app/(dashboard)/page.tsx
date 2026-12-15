@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import Tasks from "@/features/tasks/tasks";
+import { PageHeader } from "@/features/dashboard/_shared/page-header";
+import { OverviewCards } from "@/features/dashboard/overview/cards";
+import OverviewTable from "@/features/dashboard/overview/table";
 export const metadata: Metadata = {
-  title: "Admin Tasks",
+  title: "Employees Overview",
 };
-export default function TasksPage() {
+export default function OverviewPage() {
   return (
-    <div className="flex min-h-svh flex-col items-center justify-center gap-4 p-6">
-      <Link href="/logout">Logout</Link>
-      <Tasks />
-    </div>
+    <>
+      <PageHeader title="Overview" />
+      <div className="@container/main container flex h-full flex-col gap-6">
+        <OverviewCards />
+        <OverviewTable />
+      </div>
+    </>
   );
 }

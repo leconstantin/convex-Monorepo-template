@@ -45,14 +45,16 @@ export function PasswordSignInForm({
         if (error) {
           toast.add({
             description: error.message || "Invalid username/email or password",
-            title: "Error",
+            title: "Sign-in failed",
+            type: "error",
           });
           return;
         }
 
         toast.add({
           description: "You have successfully signed in.",
-          title: "Success",
+          title: "Signed in",
+          type: "success",
         });
         onSuccess?.();
       } catch (error) {
@@ -61,7 +63,8 @@ export function PasswordSignInForm({
             error instanceof Error
               ? error.message
               : "Something went wrong. Please try again.",
-          title: "Unsuccessful",
+          title: "Sign-in failed",
+          type: "error",
         });
       } finally {
         setLoading(false);

@@ -35,15 +35,17 @@ export function RequestResetPassword() {
 
         if (error) {
           toast.add({
-            description: error.message || "Invalid email or password",
-            title: "Error",
+            description: error.message || "Unable to request a password reset.",
+            title: "Password reset request failed",
+            type: "error",
           });
           return;
         }
 
         toast.add({
-          description: "Instructions sent successfully .",
-          title: "Success",
+          description: "Password reset instructions were sent to your email.",
+          title: "Reset email sent",
+          type: "success",
         });
         router.push(`/reset-password/request/email?email=${value.email}`);
       } catch (error) {
@@ -52,7 +54,8 @@ export function RequestResetPassword() {
             error instanceof Error
               ? error.message
               : "Something went wrong. Please try again.",
-          title: "Unsuccesful",
+          title: "Password reset request failed",
+          type: "error",
         });
       } finally {
         setLoading(false);
