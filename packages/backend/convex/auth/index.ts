@@ -1,6 +1,7 @@
 import type { GenericCtx } from "@convex-dev/better-auth";
 import { convex } from "@convex-dev/better-auth/plugins";
 import { requireActionCtx } from "@convex-dev/better-auth/utils";
+import type { BetterAuthOptions } from "better-auth/minimal";
 import { betterAuth } from "better-auth/minimal";
 import { emailOTP, haveIBeenPwned, lastLoginMethod } from "better-auth/plugins";
 import type { DataModel } from "../_generated/dataModel";
@@ -18,9 +19,8 @@ const extraOrigins = (env.TRUSTED_ORIGINS ?? "")
   .filter(Boolean);
 // The component client has methods needed for integrating Convex with Better Auth,
 // as well as helper methods for general use.
-
-export const createAuth = (ctx: GenericCtx<DataModel>) =>
-  betterAuth({
+export const createAuthOptions = (ctx: GenericCtx<DataModel>) => {
+  return {
     baseURL: siteUrl,
     database: authComponent.adapter(ctx),
     emailAndPassword: {
@@ -80,4 +80,7 @@ export const createAuth = (ctx: GenericCtx<DataModel>) =>
       max: 100, // max requests in the window
       window: 60, // time window in seconds
     },
-  });
+  } satisfies BetterAuthOptions;
+};
+export const createAuth = (ctx: GenericCtx<DataModel>) =>
+  betterAuth(createAuthOptions(ctx));

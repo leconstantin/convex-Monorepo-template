@@ -47,7 +47,7 @@ export default function MobileHeader() {
   const { setOpenMobile } = useSidebar();
   if (user === undefined) {
     return (
-      <SidebarMenuButton className="aria-expanded:bg-muted" size="lg">
+      <SidebarMenuButton className="aria-expanded:bg-muted md:hidden" size="lg">
         <Skeleton className="size-8 rounded-full" />
         <div className="grid flex-1 gap-1 text-left text-sm leading-tight">
           <Skeleton className="h-2 w-30" />
