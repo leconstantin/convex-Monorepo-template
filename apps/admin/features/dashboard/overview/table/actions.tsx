@@ -22,7 +22,7 @@ import { Eye, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
 import type { Route } from "next";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { toast } from "@/components/ui/toast";
+import { toast } from "@workspace/ui/components/toast";
 
 export function EmployeeActions({
   employeeId,

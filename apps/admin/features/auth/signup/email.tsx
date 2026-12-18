@@ -17,12 +17,13 @@ import { EyeIcon, EyeOffIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { z } from "zod";
-import { toast } from "@/components/ui/toast";
+import { toast } from "@workspace/ui/components/toast";
 import { authClient } from "@/lib/auth-client";
 
 const formSchema = z.object({
   email: z.email(),
   name: z.string().min(2, "Name is required"),
+  inviteCode: z.string(),
   password: z
     .string()
     .min(8, "It should be 8 characters long")
@@ -38,6 +39,7 @@ export function EmailSignUp() {
       email: "",
       name: "",
       password: "",
+      inviteCode: "",
     },
     onSubmit: async ({ value }) => {
       setLoading(true);
@@ -60,6 +62,9 @@ export function EmailSignUp() {
           email: value.email,
           name: value.name,
           password: value.password,
+          inviteCode: value.inviteCode?.trim() || undefined,
+        } as Parameters<typeof authClient.signUp.email>[0] & {
+          inviteCode?: string;
         });
 
         if (error) {
@@ -201,6 +206,26 @@ export function EmailSignUp() {
           );
         }}
         name="password"
+      />
+      <form.Field
+        children={(field) => (
+          <Field className="relative mt-2">
+            <FieldLabel className="sr-only" htmlFor={field.name}>
+              Enter your admin invitation code
+            </FieldLabel>
+            <Input
+              autoComplete="off"
+              className="border-foreground/10 bg-background h-11 rounded-xl border"
+              id={field.name}
+              name={field.name}
+              onBlur={field.handleBlur}
+              onChange={(event) => field.handleChange(event.target.value)}
+              placeholder="Admin invitation code (optional)"
+              value={field.state.value}
+            />
+          </Field>
+        )}
+        name="inviteCode"
       />
 
       <Button

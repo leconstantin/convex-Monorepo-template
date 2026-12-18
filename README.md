@@ -7,7 +7,7 @@ This is a Next.js monorepo template with shadcn/ui.
 To add components to your app, run the following command at the root of your `web` app:
 
 ```bash
-pnpm dlx shadcn@latest add select -c apps/admin
+pnpm dlx shadcn@latest add input-otp -c apps/admin
 ```
 
 This will place the ui components in the `packages/ui/src/components` directory.

@@ -20,6 +20,7 @@ import {
   TrendingUpIcon,
   UserRoundGroupIcon,
   UserRoundStarIcon,
+  UsersIcon,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -42,20 +43,11 @@ const data = {
       icon: UserRoundGroupIcon,
     },
     {
-      title: "Insights",
-      url: "/insights",
-      icon: TrendingUpIcon,
+      title: "Accounts",
+      url: "/accounts",
+      icon: UsersIcon,
     },
-    {
-      title: "Hosts",
-      url: "/hosts",
-      icon: UserRoundStarIcon,
-    },
-    {
-      title: "Watchlist",
-      url: "/watchlist",
-      icon: ShieldAlertIcon,
-    },
+    
   ],
 
   navSecondary: [],

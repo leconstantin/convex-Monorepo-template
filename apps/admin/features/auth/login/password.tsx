@@ -8,7 +8,7 @@ import { Input } from "@workspace/ui/components/input";
 import { Spinner } from "@workspace/ui/components/spinner";
 import { useState } from "react";
 import { z } from "zod";
-import { toast } from "@/components/ui/toast";
+import { toast } from "@workspace/ui/components/toast";
 import { authClient } from "@/lib/auth-client";
 
 const formSchema = z.object({

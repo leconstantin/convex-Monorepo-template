@@ -6,20 +6,21 @@
     "build": "turbo build",
     "build:admin": "turbo build --filter=admin",
     "build:web": "turbo build --filter=web",
+    "build:employee": "turbo build --filter=employee",
     "check": "ultracite check",
     "dev": "turbo dev",
     "dev:admin": "turbo run dev --filter=admin",
     "dev:web": "turbo run dev --filter=web",
+    "dev:employee": "turbo run dev --filter=employee",
+
     "fix": "ultracite fix",
     "format": "turbo format",
     "lint": "turbo lint",
-    "prepare": "lefthook install",
     "typecheck": "turbo typecheck"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
     "@workspace/typescript-config": "workspace:*",
-    "lefthook": "^2.3.2",
     "turbo": "^2.11.13",
     "typescript": "^5",
     "ultracite": "8.3.2"

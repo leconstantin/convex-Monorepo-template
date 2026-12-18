@@ -1,6 +1,5 @@
 "use client";
 
-import { GradientAvatar } from "@outpacelabs/avatars";
 import { api } from "@v1/backend/convex/_generated/api";
 import {
   Avatar,
@@ -80,18 +79,15 @@ export function NavUser() {
                 />
               }
             >
-              {user.image ? (
-                <Avatar className="size-8">
+                <Avatar className="size-9">
                   <AvatarImage alt={user.name} src={user.image ?? undefined} />
                   <AvatarFallback>{initials}</AvatarFallback>
                 </Avatar>
-              ) : (
-                <GradientAvatar seed="07yitm4" size={32} />
-              )}
+           
               <div className="grid flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-medium">{user.name}</span>
-                <span className="text-foreground/70 truncate text-xs">
-                  {user.email}
+                <span className="text-muted-foreground capitalize truncate text-xs">
+                  {user.role}
                 </span>
               </div>
               <EllipsisVerticalIcon className="text-muted-foreground group-hover/menu-button:text-foreground ml-auto size-4" />
@@ -104,17 +100,14 @@ export function NavUser() {
               <DropdownMenuGroup>
                 <DropdownMenuLabel className="p-0 font-normal">
                   <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                    {user.image ? (
-                      <Avatar className="size-8">
+                      <Avatar className="size-9">
                         <AvatarImage
                           alt={user.name}
                           src={user.image ?? undefined}
                         />
                         <AvatarFallback>{initials}</AvatarFallback>
                       </Avatar>
-                    ) : (
-                      <GradientAvatar seed="07yitm4" size={32} />
-                    )}
+                  
 
                     <div className="grid flex-1 text-left text-sm leading-tight">
                       <span className="text-foreground truncate font-medium">

@@ -8,6 +8,8 @@ const app = defineApp({
     SITE_URL: v.string(),
     TRUSTED_ORIGINS: v.optional(v.string()),
     RESEND_API_KEY: v.string(),
+    ADMIN_EMAILS: v.optional(v.string()),
+    ADMIN_INVITE_CODE: v.optional(v.string()),
   },
 });
 app.use(betterAuth);

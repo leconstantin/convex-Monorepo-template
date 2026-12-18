@@ -1,6 +1,6 @@
 const url = process.env.NEXT_PUBLIC_SITE_URL ?? "https://template.vercel.app";
 export const siteConfig = {
-  alternateName: "Template - Admin",
+  alternateName: "Admin",
   description: "Convex and nextjs template",
   keywords: ["Template"],
   links: {
@@ -12,7 +12,7 @@ export const siteConfig = {
     x: "https://x.com/le_con82546",
     youtube: "https://www.youtube.com/@RathonRw",
   },
-  name: "Template",
+  name: "Admin",
   ogImage: `${url}/opengraph-image.png`,
   url,
 };

@@ -1,6 +1,5 @@
 "use client";
 
-import { GradientAvatar } from "@outpacelabs/avatars";
 import { api } from "@v1/backend/convex/_generated/api";
 import {
   Avatar,
@@ -69,36 +68,30 @@ export default function MobileHeader() {
   };
   return (
     <>
-      <div className="bg-background sticky top-0 z-50 flex items-center justify-between px-4 py-3.5 pl-2 md:hidden">
+      <div className="bg-background sticky top-0 z-50 flex items-center justify-between px-4 py-3.5  md:hidden">
         <DropdownMenu>
           <DropdownMenuTrigger
             className="w-fit"
             render={
               <Button
-                className="aria-expanded:bg-muted"
+                className="aria-expanded:bg-muted px-0"
                 size="lg"
                 variant="ghost"
               />
             }
           >
-            {user.image ? (
-              <Avatar className="size-6">
+              <Avatar className="size-8">
                 <AvatarImage alt={user.name} src={user.image ?? undefined} />
                 <AvatarFallback>{initials}</AvatarFallback>
               </Avatar>
-            ) : (
-              <GradientAvatar seed="07yitm4" size={24} />
-            )}
-            <div className="grid flex-1 text-left text-sm leading-tight">
-              <span className="truncate font-medium">{user.name}</span>
-            </div>
+         
+              <span className="truncate text-sm font-medium">{user.name}</span>
             <ChevronDownIcon className="text-muted-foreground group-hover/menu-button:text-foreground ml-auto size-4" />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="min-w-75" sideOffset={4}>
             <DropdownMenuGroup>
               <DropdownMenuLabel className="p-0 font-normal">
                 <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                  {user.image ? (
                     <Avatar className="size-8">
                       <AvatarImage
                         alt={user.name}
@@ -106,9 +99,7 @@ export default function MobileHeader() {
                       />
                       <AvatarFallback>{initials}</AvatarFallback>
                     </Avatar>
-                  ) : (
-                    <GradientAvatar seed="07yitm4" size={32} />
-                  )}
+               
 
                   <div className="grid flex-1 text-left text-sm leading-tight">
                     <span className="text-foreground truncate font-medium">

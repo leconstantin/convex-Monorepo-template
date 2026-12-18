@@ -29,12 +29,12 @@ export function NavMain({
           {items.map((item) => (
             <SidebarMenuItem key={item.title}>
               <SidebarMenuButton
-                className="text-muted-foreground"
+                // className="text-muted-foreground"
                 isActive={pathname === item.url}
                 render={<Link href={item.url as Route} />}
                 tooltip={item.title}
               >
-                {item.icon && <item.icon className="text-foreground/70" />}
+                {item.icon && <item.icon className="textforeground/70" />}
                 <span>{item.title}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>

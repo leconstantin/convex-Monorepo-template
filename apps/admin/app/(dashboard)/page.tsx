@@ -9,7 +9,7 @@ export default function OverviewPage() {
   return (
     <>
       <PageHeader title="Overview" />
-      <div className="@container/main container flex h-full flex-col gap-6">
+      <div className="@container/main flex container  h-full flex-col gap-6">
         <OverviewCards />
         <OverviewTable />
       </div>
