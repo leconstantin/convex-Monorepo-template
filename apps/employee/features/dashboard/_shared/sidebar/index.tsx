@@ -61,16 +61,6 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       </SidebarHeader>
       <SidebarContent>
         <NavMain items={data.navMain} pathname={pathname} />
-        {/* <NavDocuments items={data.navSecondary} pathname={pathname} /> */}
-        <SidebarGroup className="mt-auto mb-4 px-4 md:mb-0">
-          <SidebarMenuButton
-            className="bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground active:bg-primary/90 active:text-primary-foreground mt-auto flex min-w-8 items-center justify-center rounded-full text-center font-medium duration-200 ease-linear"
-            render={<Link href="/new" />}
-            tooltip="Quick Create"
-          >
-            <span>New</span>
-          </SidebarMenuButton>
-        </SidebarGroup>
       </SidebarContent>
       <SidebarFooter className="hidden md:flex">
         <Authenticated>

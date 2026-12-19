@@ -204,7 +204,12 @@ export function AccountActions({ account }: { account: Account }) {
                 Change role
                 <UserCogIcon className="ml-auto" />
               </DropdownMenuItem>
-              <DropdownMenuItem
+           
+              <DropdownMenuItem onClick={() => setRevokeOpen(true)}>
+                Revoke all sessions
+                <RotateCcwIcon className="ml-auto" />
+              </DropdownMenuItem>
+                 <DropdownMenuItem
                 onClick={() => setStatusOpen(true)}
                 variant={account.banned ? "default" : "destructive"}
               >
@@ -214,10 +219,6 @@ export function AccountActions({ account }: { account: Account }) {
                 ) : (
                   <BanIcon className="ml-auto" />
                 )}
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setRevokeOpen(true)}>
-                Revoke all sessions
-                <RotateCcwIcon className="ml-auto" />
               </DropdownMenuItem>
               <DropdownMenuItem
                 onClick={() => setRemoveOpen(true)}

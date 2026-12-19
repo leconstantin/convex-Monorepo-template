@@ -37,7 +37,7 @@ export function SearchBar({
   return (
     <InputGroup
       className={cn(
-        "max-w-sm",
+        "md:max-w-sm",
         className
       )}
     >

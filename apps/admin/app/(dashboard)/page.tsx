@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/features/dashboard/_shared/page-header";
 import { OverviewCards } from "@/features/dashboard/overview/cards";
-import OverviewTable from "@/features/dashboard/overview/table";
+import OverviewTable from "@/features/dashboard/employees/table";
 export const metadata: Metadata = {
   title: "Employees Overview",
 };

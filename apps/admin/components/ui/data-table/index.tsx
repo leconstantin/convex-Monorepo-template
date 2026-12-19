@@ -82,7 +82,7 @@ export function DataTable<TData extends RowData>({
   }, [q, searchColumn]);
   return (
     <>
-      <div className="flex flex-wrap items-center gap-4">
+      <div className="flex flexwrap items-center gap-4">
         {children}
         <DataTableViewOptions table={table} />
       </div>

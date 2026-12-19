@@ -151,7 +151,7 @@ export default function MobileHeader() {
           size="icon-lg"
           variant="ghost"
         >
-          <MenuIcon />
+          <MenuIcon strokeWidth={2.5} className="size-5"/>
         </Button>
       </div>
       <FeedbackDialog onOpenChange={setIsFeedbackOpen} open={isFeedbackOpen} />

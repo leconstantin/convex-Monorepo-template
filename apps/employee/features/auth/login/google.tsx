@@ -4,6 +4,8 @@ import { Badge } from "@workspace/ui/components/badge";
 import { Button } from "@workspace/ui/components/button";
 import { Spinner } from "@workspace/ui/components/spinner";
 import type { BetterFetchOption } from "better-auth/client";
+import { useRouter } from "next/navigation";
+import type { Route } from "next";
 import { useEffect, useState } from "react";
 import { FcGoogle } from "react-icons/fc";
 import { toast } from "@/components/ui/toast";
@@ -11,11 +13,20 @@ import { authClient } from "@/lib/auth-client";
 export function GoogleSignIn() {
   const [isLoading, setIsLoading] = useState(false);
   const [lastMethod, setLastMethod] = useState<string | null>(null);
+  const router = useRouter();
 
   useEffect(() => {
     setLastMethod(authClient.getLastUsedLoginMethod());
   }, []);
   const handleGoogleSignIn = async () => {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("error") === "access_denied") {
+      url.searchParams.delete("error");
+      router.replace(
+        `${url.pathname}${url.search}${url.hash}` as Route,
+        { scroll: false }
+      );
+    }
     await authClient.signIn.social(
       {
         callbackURL: "/",

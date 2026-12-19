@@ -35,6 +35,14 @@ export function PasswordSignInForm({
       password: "",
     },
     onSubmit: async ({ value }) => {
+      const url = new URL(window.location.href);
+      if (url.searchParams.get("error") === "access_denied") {
+        url.searchParams.delete("error");
+        router.replace(
+          `${url.pathname}${url.search}${url.hash}` as Route,
+          { scroll: false }
+        );
+      }
       setLoading(true);
 
       try {
