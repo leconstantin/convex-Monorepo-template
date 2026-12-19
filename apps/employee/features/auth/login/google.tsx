@@ -3,12 +3,12 @@
 import { Badge } from "@workspace/ui/components/badge";
 import { Button } from "@workspace/ui/components/button";
 import { Spinner } from "@workspace/ui/components/spinner";
+import { toast } from "@workspace/ui/components/toast";
 import type { BetterFetchOption } from "better-auth/client";
 import type { Route } from "next";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { FcGoogle } from "react-icons/fc";
-import { toast } from "@/components/ui/toast";
 import { authClient } from "@/lib/auth-client";
 export function GoogleSignIn() {
   const [isLoading, setIsLoading] = useState(false);
