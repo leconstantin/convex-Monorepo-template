@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/features/dashboard/_shared/page-header";
 
-import Employees from "@/features/employees";
+import Visits from "@/features/dashboard/visits/table";
 export const metadata: Metadata = {
-  title: "Employees Overview",
+  title: "Visits Overview",
 };
 export default function OverviewPage() {
   return (
     <>
       <PageHeader title="Overview" />
-      <div className="@container/main flex container  h-full flex-col gap-6">
-    <Employees />
+      <div className="@container/main container flex h-full flex-col gap-6">
+        <Visits />
       </div>
     </>
   );

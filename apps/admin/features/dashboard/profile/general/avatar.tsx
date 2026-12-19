@@ -16,11 +16,11 @@ import {
   CardHeader,
   CardTitle,
 } from "@workspace/ui/components/card";
+import { toast } from "@workspace/ui/components/toast";
 import { useMutation } from "convex/react";
 import { CameraIcon } from "lucide-react";
 import type { ChangeEvent } from "react";
 import { useEffect, useRef, useState } from "react";
-import { toast } from "@/components/ui/toast";
 
 const MAX_AVATAR_SIZE = 512 * 1024;
 const NAME_PART_SEPARATOR = /\s+/u;

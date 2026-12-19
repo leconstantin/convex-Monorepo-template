@@ -1,3 +1,4 @@
+import { api } from "@v1/backend/convex/_generated/api";
 import {
   SidebarInset,
   SidebarProvider,
@@ -5,9 +6,7 @@ import {
 import { redirect } from "next/navigation";
 import MobileHeader from "@/features/dashboard/_shared/mobile-header";
 import { AppSidebar } from "@/features/dashboard/_shared/sidebar";
-import { isAuthenticated } from "@/lib/auth-server";
-import { api } from "@v1/backend/convex/_generated/api";
-import { fetchAuthQuery } from "@/lib/auth-server";
+import { fetchAuthQuery, isAuthenticated } from "@/lib/auth-server";
 export default async function AdminLayout(props: LayoutProps<"/">) {
   if (!(await isAuthenticated())) {
     redirect("/login");

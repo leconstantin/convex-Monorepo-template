@@ -28,7 +28,7 @@
     "web#dev": {
       "with": ["@v1/backend#dev"]
     },
-     "employee#dev": {
+    "employee#dev": {
       "with": ["@v1/backend#dev"]
     },
     "admin#dev": {

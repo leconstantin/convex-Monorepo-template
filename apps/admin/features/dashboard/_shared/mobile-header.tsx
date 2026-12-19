@@ -68,38 +68,41 @@ export default function MobileHeader() {
   };
   return (
     <>
-      <div className="bg-background sticky top-0 z-50 flex items-center justify-between px-4 py-3.5  md:hidden">
+      <div className="bg-background sticky top-0 z-50 flex items-center justify-between px-4 py-3.5 md:hidden">
         <DropdownMenu>
           <DropdownMenuTrigger
             className="w-fit"
             render={
               <Button
-                className="aria-expanded:bg-muted px-0"
+                className="aria-expanded:bg-muted px-0 pr-2"
                 size="lg"
                 variant="ghost"
               />
             }
           >
-              <Avatar className="size-8">
-                <AvatarImage alt={user.name} src={user.image ?? undefined} />
-                <AvatarFallback>{initials}</AvatarFallback>
-              </Avatar>
-         
-              <span className="truncate text-sm font-medium">{user.name}</span>
+            <Avatar className="size-7">
+              <AvatarImage alt={user.name} src={user.image ?? undefined} />
+              <AvatarFallback>{initials}</AvatarFallback>
+            </Avatar>
+
+            <span className="truncate text-sm font-medium">{user.name}</span>
             <ChevronDownIcon className="text-muted-foreground group-hover/menu-button:text-foreground ml-auto size-4" />
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="min-w-75" sideOffset={4}>
+          <DropdownMenuContent
+            align="end"
+            className="min-w-75 md:hidden"
+            sideOffset={4}
+          >
             <DropdownMenuGroup>
               <DropdownMenuLabel className="p-0 font-normal">
                 <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                    <Avatar className="size-8">
-                      <AvatarImage
-                        alt={user.name}
-                        src={user.image ?? undefined}
-                      />
-                      <AvatarFallback>{initials}</AvatarFallback>
-                    </Avatar>
-               
+                  <Avatar className="size-8">
+                    <AvatarImage
+                      alt={user.name}
+                      src={user.image ?? undefined}
+                    />
+                    <AvatarFallback>{initials}</AvatarFallback>
+                  </Avatar>
 
                   <div className="grid flex-1 text-left text-sm leading-tight">
                     <span className="text-foreground truncate font-medium">
@@ -151,7 +154,7 @@ export default function MobileHeader() {
           size="icon-lg"
           variant="ghost"
         >
-          <MenuIcon strokeWidth={2.5} className="size-5"/>
+          <MenuIcon className="size-5" strokeWidth={2.5} />
         </Button>
       </div>
       <FeedbackDialog onOpenChange={setIsFeedbackOpen} open={isFeedbackOpen} />

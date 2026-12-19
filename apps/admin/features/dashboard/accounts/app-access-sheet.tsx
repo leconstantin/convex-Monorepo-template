@@ -12,10 +12,10 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@workspace/ui/components/sheet";
+import { toast } from "@workspace/ui/components/toast";
 import { useMutation, useQuery } from "convex/react";
 import { ShieldCheckIcon } from "lucide-react";
 import { useEffect, useState } from "react";
-import { toast } from "@/components/ui/toast";
 import { authClient } from "@/lib/auth-client";
 
 type AppName = "admin" | "employee";
@@ -103,13 +103,13 @@ export function AppAccessSheet() {
     <Sheet onOpenChange={setOpen} open={open}>
       <SheetTrigger
         render={
-          <Button  variant="secondary">
+          <Button variant="secondary">
             <ShieldCheckIcon />
             Update access
           </Button>
         }
       />
-      <SheetContent side="right" className="sm:max-w-md">
+      <SheetContent className="sm:max-w-md" side="right">
         <SheetHeader>
           <SheetTitle>App access</SheetTitle>
           <SheetDescription>
@@ -169,7 +169,11 @@ export function AppAccessSheet() {
           >
             Cancel
           </Button>
-          <Button disabled={isBusy} onClick={() => void saveAccess()} type="button">
+          <Button
+            disabled={isBusy}
+            onClick={() => void saveAccess()}
+            type="button"
+          >
             {isBusy ? "Updating..." : "Update access"}
           </Button>
         </SheetFooter>

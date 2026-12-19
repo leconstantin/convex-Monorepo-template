@@ -10,20 +10,16 @@ import {
 import { useQuery } from "convex-helpers/react/cache/hooks";
 
 export function OverviewCards() {
-  const stats = useQuery(api.admin.employees.q.employeeStats);
+  const visits = useQuery(api.admin.visits.q.list);
 
   const sectionCards = [
     {
-      title: "Total Employees",
-      value: stats === undefined ? "—" : stats.total.toString(),
+      title: "Total Visits",
+      value: visits === undefined ? "—" : visits.length.toString(),
     },
     {
-      title: "Departments",
-      value: stats === undefined ? "—" : stats.departments.toString(),
-    },
-    {
-      title: "Added This Month",
-      value: stats === undefined ? "—" : stats.addedThisMonth.toString(),
+      title: "Pending Confirmation",
+      value: visits === undefined ? "—" : visits.length.toString(),
     },
   ];
 

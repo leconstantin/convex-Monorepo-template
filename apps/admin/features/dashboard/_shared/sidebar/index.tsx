@@ -4,7 +4,6 @@ import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
-  SidebarGroup,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
@@ -16,12 +15,7 @@ import {
   CommandIcon,
   EllipsisVerticalIcon,
   HouseIcon,
-  ShieldAlertIcon,
-  TrendingUpIcon,
-  UserRoundGroupIcon,
-  UserRoundStarIcon,
   UserRoundStethoscopeIcon,
-  UsersIcon,
   UsersRoundIcon,
 } from "lucide-react";
 import Link from "next/link";
@@ -40,19 +34,18 @@ const data = {
     },
 
     {
-      title: "Employees",
-      url: "/employees",
+      title: "Visits",
+      url: "/visits",
       icon: UserRoundStethoscopeIcon,
     },
-   
-    
-  ],
-
-  navSecondary: [ {
+    {
       title: "Accounts",
       url: "/accounts",
       icon: UsersRoundIcon,
-    },],
+    },
+  ],
+
+  navSecondary: [],
 };
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
@@ -74,7 +67,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       </SidebarHeader>
       <SidebarContent>
         <NavMain items={data.navMain} pathname={pathname} />
-        <NavMain items={data.navSecondary} pathname={pathname} className="mt-auto"/>
+        <NavMain
+          className="mt-auto"
+          items={data.navSecondary}
+          pathname={pathname}
+        />
 
         {/* <NavDocuments items={data.navSecondary} pathname={pathname} /> */}
       </SidebarContent>

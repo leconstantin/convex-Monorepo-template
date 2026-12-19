@@ -1,28 +1,28 @@
 "use client";
 
+import { DataTable } from "@workspace/ui/components/data-table";
 import { Spinner } from "@workspace/ui/components/spinner";
+import { toast } from "@workspace/ui/components/toast";
 import { useCallback, useEffect, useState } from "react";
-import { DataTable } from "@/components/ui/data-table";
-import { toast } from "@/components/ui/toast";
 import { authClient } from "@/lib/auth-client";
-import { CreateAccountDialog } from "../create-account-dialog";
-import { AppAccessSheet } from "../app-access-sheet";
-import { columns } from "./columns";
+import { useFilters } from "@/lib/nuqs-params";
 import { SearchBar } from "../../_shared/search";
+import { columns } from "./columns";
 
-export type Account = {
-  id: string;
-  name: string;
-  email: string;
-  image?: string | null;
-  emailVerified?: boolean;
-  createdAt?: number | string | Date;
-  role?: string;
+export interface Account {
   banned?: boolean | null;
   banReason?: string | null;
-};
+  createdAt?: number | string | Date;
+  email: string;
+  emailVerified?: boolean;
+  id: string;
+  image?: string | null;
+  name: string;
+  role?: string;
+}
 
 export default function AccountsTable() {
+  const [{ q }] = useFilters();
   const [accounts, setAccounts] = useState<Account[]>([]);
   const [isLoading, setLoading] = useState(true);
 
@@ -64,8 +64,8 @@ export default function AccountsTable() {
   }
 
   return (
-    <DataTable columns={columns} data={accounts} searchColumn="name">
-    <SearchBar />
+    <DataTable columns={columns} data={accounts} q={q} searchColumn="name">
+      <SearchBar />
     </DataTable>
   );
 }

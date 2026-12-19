@@ -177,13 +177,19 @@ function ToastIcon({ type }: { type: string | undefined }) {
   );
 }
 
-function ToastList({ showClose = true, showIcon }: { showClose?: boolean, showIcon?: boolean }) {
+function ToastList({
+  showClose = true,
+  showIcon,
+}: {
+  showClose?: boolean;
+  showIcon?: boolean;
+}) {
   const { toasts } = ToastPrimitive.useToastManager();
 
   return toasts.map((toastItem) => (
     <Toast key={toastItem.id} toast={toastItem}>
       <ToastContent>
-        {showIcon &&<ToastIcon type={toastItem.type} />}
+        {showIcon && <ToastIcon type={toastItem.type} />}
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <ToastTitle />
           <ToastDescription />
@@ -199,9 +205,12 @@ function Toaster({
   children,
   toastManager = toast,
   showClose = true,
-    showIcon = false,
+  showIcon = false,
   ...props
-}: ToastPrimitive.Provider.Props & { showClose?: boolean, showIcon?: boolean }) {
+}: ToastPrimitive.Provider.Props & {
+  showClose?: boolean;
+  showIcon?: boolean;
+}) {
   return (
     <ToastProvider toastManager={toastManager} {...props}>
       {children}

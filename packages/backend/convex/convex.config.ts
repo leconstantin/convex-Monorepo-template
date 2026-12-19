@@ -1,3 +1,4 @@
+import rateLimiter from "@convex-dev/rate-limiter/convex.config.js";
 import resend from "@convex-dev/resend/convex.config.js";
 import { defineApp } from "convex/server";
 import { v } from "convex/values";
@@ -14,5 +15,6 @@ const app = defineApp({
 });
 app.use(betterAuth);
 app.use(resend);
+app.use(rateLimiter);
 
 export default app;

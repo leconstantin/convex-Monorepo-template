@@ -6,8 +6,8 @@ import {
   InputOTPGroup,
   InputOTPSlot,
 } from "@workspace/ui/components/input-otp";
-import { useRouter, useSearchParams } from "next/navigation";
 import type { Route } from "next";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import Footer from "@/features/footer";
 import { authClient } from "@/lib/auth-client";
@@ -23,7 +23,9 @@ export function VerifyEmailForm() {
 
   const resendOtp = async () => {
     if (!email) {
-      setError("No email address was provided. Return to sign in and try again.");
+      setError(
+        "No email address was provided. Return to sign in and try again."
+      );
       return;
     }
     setError("");

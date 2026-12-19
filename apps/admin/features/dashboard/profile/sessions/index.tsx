@@ -1,11 +1,11 @@
 "use client";
 
 import { Button } from "@workspace/ui/components/button";
+import { toast } from "@workspace/ui/components/toast";
 import { cn } from "cn";
 import { useEffect, useState } from "react";
 import { FaChrome } from "react-icons/fa";
 import { UAParser } from "ua-parser-js";
-import { toast } from "@/components/ui/toast";
 import { authClient } from "@/lib/auth-client";
 
 interface SessionRow {

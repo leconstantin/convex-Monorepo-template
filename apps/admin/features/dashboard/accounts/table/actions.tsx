@@ -22,6 +22,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@workspace/ui/components/select";
+import { toast } from "@workspace/ui/components/toast";
 import {
   BanIcon,
   MoreHorizontal,
@@ -30,13 +31,10 @@ import {
   UserCogIcon,
 } from "lucide-react";
 import { useState } from "react";
-import { toast } from "@/components/ui/toast";
 import { authClient } from "@/lib/auth-client";
 import type { Account } from "./index";
 
-function normalizeAccountRole(
-  role?: string
-): "pending" | "employee" | "admin" {
+function normalizeAccountRole(role?: string): "pending" | "employee" | "admin" {
   if (role === "admin" || role === "pending") {
     return role;
   }
@@ -204,12 +202,12 @@ export function AccountActions({ account }: { account: Account }) {
                 Change role
                 <UserCogIcon className="ml-auto" />
               </DropdownMenuItem>
-           
+
               <DropdownMenuItem onClick={() => setRevokeOpen(true)}>
                 Revoke all sessions
                 <RotateCcwIcon className="ml-auto" />
               </DropdownMenuItem>
-                 <DropdownMenuItem
+              <DropdownMenuItem
                 onClick={() => setStatusOpen(true)}
                 variant={account.banned ? "default" : "destructive"}
               >

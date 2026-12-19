@@ -10,9 +10,9 @@ import {
 } from "@workspace/ui/components/card";
 import { Field, FieldError, FieldLabel } from "@workspace/ui/components/field";
 import { Input } from "@workspace/ui/components/input";
+import { toast } from "@workspace/ui/components/toast";
 import type { BetterFetchOption } from "better-auth/client";
 import { useState } from "react";
-import { toast } from "@/components/ui/toast";
 import { authClient } from "@/lib/auth-client";
 import { emailFormSchema } from "./schema";
 

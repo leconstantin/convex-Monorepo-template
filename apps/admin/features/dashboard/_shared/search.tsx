@@ -7,7 +7,8 @@ import {
 import { cn } from "cn";
 import { SearchIcon } from "lucide-react";
 import { debounce } from "nuqs";
-import { type ChangeEvent, useTransition } from "react";
+import type { ChangeEvent } from "react";
+import { useTransition } from "react";
 import { useFilters } from "@/lib/nuqs-params";
 
 export function SearchBar({
@@ -35,12 +36,7 @@ export function SearchBar({
     );
   }
   return (
-    <InputGroup
-      className={cn(
-        "md:max-w-sm",
-        className
-      )}
-    >
+    <InputGroup className={cn("md:max-w-sm", className)}>
       <InputGroupInput
         className="md:text-[15px]"
         onChange={handleChange}

@@ -1,10 +1,6 @@
 import { useQueryStates } from "nuqs";
-import {
-  createLoader,
-  type Options,
-  parseAsString,
-  parseAsStringLiteral,
-} from "nuqs/server";
+import type { Options } from "nuqs/server";
+import { createLoader, parseAsString } from "nuqs/server";
 
 const searchParams = {
   c: parseAsString.withDefault("all"),

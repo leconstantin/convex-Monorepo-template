@@ -8,8 +8,8 @@
  * @module
  */
 
-import type * as admin_employees_m from "../admin/employees/m.js";
-import type * as admin_employees_q from "../admin/employees/q.js";
+import type * as admin_visits_m from "../admin/visits/m.js";
+import type * as admin_visits_q from "../admin/visits/q.js";
 import type * as auth_appAccess from "../auth/appAccess.js";
 import type * as auth_comp from "../auth/comp.js";
 import type * as auth_email from "../auth/email.js";
@@ -21,8 +21,11 @@ import type * as emails_resetPassword from "../emails/resetPassword.js";
 import type * as emails_verifyEmail from "../emails/verifyEmail.js";
 import type * as emails_verifyOTP from "../emails/verifyOTP.js";
 import type * as emails_welcomeEmail from "../emails/welcomeEmail.js";
+import type * as employee_visits_m from "../employee/visits/m.js";
+import type * as employee_visits_q from "../employee/visits/q.js";
 import type * as http from "../http.js";
-import type * as web_employees_q from "../web/employees/q.js";
+import type * as lib_rateLimits from "../lib/rateLimits.js";
+import type * as public_visits_m from "../public/visits/m.js";
 
 import type {
   ApiFromModules,
@@ -31,8 +34,8 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
-  "admin/employees/m": typeof admin_employees_m;
-  "admin/employees/q": typeof admin_employees_q;
+  "admin/visits/m": typeof admin_visits_m;
+  "admin/visits/q": typeof admin_visits_q;
   "auth/appAccess": typeof auth_appAccess;
   "auth/comp": typeof auth_comp;
   "auth/email": typeof auth_email;
@@ -44,8 +47,11 @@ declare const fullApi: ApiFromModules<{
   "emails/verifyEmail": typeof emails_verifyEmail;
   "emails/verifyOTP": typeof emails_verifyOTP;
   "emails/welcomeEmail": typeof emails_welcomeEmail;
+  "employee/visits/m": typeof employee_visits_m;
+  "employee/visits/q": typeof employee_visits_q;
   http: typeof http;
-  "web/employees/q": typeof web_employees_q;
+  "lib/rateLimits": typeof lib_rateLimits;
+  "public/visits/m": typeof public_visits_m;
 }>;
 
 /**
@@ -77,4 +83,5 @@ export declare const internal: FilterApi<
 export declare const components: {
   betterAuth: import("../betterAuth/_generated/component.js").ComponentApi<"betterAuth">;
   resend: import("@convex-dev/resend/_generated/component.js").ComponentApi<"resend">;
+  rateLimiter: import("@convex-dev/rate-limiter/_generated/component.js").ComponentApi<"rateLimiter">;
 };

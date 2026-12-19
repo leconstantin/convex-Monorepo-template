@@ -18,7 +18,8 @@
     "**/*.tsx",
     "**/*.mts",
     ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts"
-, "../../packages/ui/src/components/toast.tsx"  ],
+    ".next/dev/types/**/*.ts",
+    "../../packages/ui/src/components/toast.tsx"
+  ],
   "exclude": ["node_modules"]
 }

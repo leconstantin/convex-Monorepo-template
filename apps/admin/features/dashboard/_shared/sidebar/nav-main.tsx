@@ -15,7 +15,7 @@ import Link from "next/link";
 export function NavMain({
   items,
   pathname,
-  className
+  className,
 }: {
   items: {
     title: string;
@@ -23,7 +23,7 @@ export function NavMain({
     icon?: LucideIcon;
   }[];
   pathname: string;
-  className?: string
+  className?: string;
 }) {
   return (
     <SidebarGroup className={cn(className)}>

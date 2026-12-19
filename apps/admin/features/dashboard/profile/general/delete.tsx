@@ -19,11 +19,11 @@ import {
 } from "@workspace/ui/components/dialog";
 import { Field, FieldError, FieldLabel } from "@workspace/ui/components/field";
 import { Input } from "@workspace/ui/components/input";
+import { toast } from "@workspace/ui/components/toast";
 import { useMutation } from "convex/react";
 import { CopyIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { toast } from "@/components/ui/toast";
 import { authClient } from "@/lib/auth-client";
 import { handleMutationError } from "@/lib/utils";
 import type { Tuser } from "@/types";

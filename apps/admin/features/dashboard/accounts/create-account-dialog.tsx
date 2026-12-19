@@ -19,9 +19,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@workspace/ui/components/select";
+import { toast } from "@workspace/ui/components/toast";
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";
-import { toast } from "@/components/ui/toast";
 import { authClient } from "@/lib/auth-client";
 
 type AccountRole = "pending" | "employee" | "admin";
@@ -116,9 +116,9 @@ export function CreateAccountDialog() {
     >
       <DialogTrigger
         render={
-          <Button >
+          <Button>
             <PlusIcon />
-           New
+            New
           </Button>
         }
       />
@@ -159,7 +159,9 @@ export function CreateAccountDialog() {
               type="email"
               value={email}
             />
-            {errors.email ? <FieldError errors={[{ message: errors.email }]} /> : null}
+            {errors.email ? (
+              <FieldError errors={[{ message: errors.email }]} />
+            ) : null}
           </Field>
 
           <Field data-invalid={Boolean(errors.password)}>
@@ -213,7 +215,11 @@ export function CreateAccountDialog() {
           >
             Cancel
           </Button>
-          <Button disabled={isBusy} onClick={() => void createAccount()} type="button">
+          <Button
+            disabled={isBusy}
+            onClick={() => void createAccount()}
+            type="button"
+          >
             {isBusy ? "Creating..." : "Create account"}
           </Button>
         </DialogFooter>

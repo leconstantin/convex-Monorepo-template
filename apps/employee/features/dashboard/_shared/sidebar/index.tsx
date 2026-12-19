@@ -4,7 +4,6 @@ import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
-  SidebarGroup,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
@@ -16,11 +15,7 @@ import {
   CommandIcon,
   EllipsisVerticalIcon,
   HouseIcon,
-  ShieldAlertIcon,
-  TrendingUpIcon,
   UserRoundGroupIcon,
-  UserRoundStarIcon,
-  UsersIcon,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -36,7 +31,11 @@ const data = {
       url: "/",
       icon: HouseIcon,
     },
-
+    {
+      title: "Visits",
+      url: "/visits",
+      icon: UserRoundGroupIcon,
+    },
   ],
 
   navSecondary: [],

@@ -1,9 +1,9 @@
 import type { GenericCtx } from "@convex-dev/better-auth";
 import { convex } from "@convex-dev/better-auth/plugins";
 import { requireActionCtx } from "@convex-dev/better-auth/utils";
+import { APIError, createAuthMiddleware } from "better-auth/api";
 import type { BetterAuthOptions } from "better-auth/minimal";
 import { betterAuth } from "better-auth/minimal";
-import { createAuthMiddleware } from "better-auth/api";
 import {
   admin as adminPlugin,
   createAccessControl,
@@ -11,12 +11,11 @@ import {
   haveIBeenPwned,
   lastLoginMethod,
 } from "better-auth/plugins";
-import { APIError } from "better-auth/api";
 import type { DataModel } from "../_generated/dataModel";
 import { env } from "../_generated/server";
 import authConfig from "../auth.config";
 import { authComponent } from "./comp";
-import { resend, sendEmailVerification, sendOTPVerification } from "./email";
+import { resend, sendOTPVerification } from "./email";
 
 export { authComponent } from "./comp";
 
@@ -68,11 +67,7 @@ export const createAuthOptions = (ctx: GenericCtx<DataModel>) => {
             ? context.body.userId
             : undefined;
         const currentUserId = context.context.session?.user.id;
-        if (
-          targetUserId &&
-          currentUserId &&
-          targetUserId === currentUserId
-        ) {
+        if (targetUserId && currentUserId && targetUserId === currentUserId) {
           throw APIError.from("FORBIDDEN", {
             message: "You cannot manage your own account.",
             code: "CANNOT_MANAGE_OWN_ACCOUNT",
@@ -100,7 +95,7 @@ export const createAuthOptions = (ctx: GenericCtx<DataModel>) => {
         });
       },
     },
-    
+
     trustedOrigins: [siteUrl, ...extraOrigins],
     user: {
       changeEmail: {
@@ -118,11 +113,11 @@ export const createAuthOptions = (ctx: GenericCtx<DataModel>) => {
               return;
             }
             const user = await context.context.internalAdapter.findUserById(
-              session.userId,
+              session.userId
             );
             if (
-              (user as (typeof user & { role?: string | null }) | null)?.role ===
-              "pending"
+              (user as (typeof user & { role?: string | null }) | null)
+                ?.role === "pending"
             ) {
               throw APIError.from("FORBIDDEN", {
                 message: "Your account is waiting for administrator approval.",
@@ -159,7 +154,7 @@ export const createAuthOptions = (ctx: GenericCtx<DataModel>) => {
     },
     plugins: [
       emailOTP({
-            sendVerificationOnSignUp: true,
+        sendVerificationOnSignUp: true,
         overrideDefaultEmailVerification: true,
         async sendVerificationOTP({ email, otp }) {
           await sendOTPVerification(requireActionCtx(ctx), {

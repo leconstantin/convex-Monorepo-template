@@ -6,11 +6,11 @@ import { Button } from "@workspace/ui/components/button";
 import { Field, FieldError, FieldLabel } from "@workspace/ui/components/field";
 import { Input } from "@workspace/ui/components/input";
 import { Spinner } from "@workspace/ui/components/spinner";
-import { useRouter } from "next/navigation";
+import { toast } from "@workspace/ui/components/toast";
 import type { Route } from "next";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { z } from "zod";
-import { toast } from "@workspace/ui/components/toast";
 import { authClient } from "@/lib/auth-client";
 
 const formSchema = z.object({
@@ -38,10 +38,9 @@ export function PasswordSignInForm({
       const url = new URL(window.location.href);
       if (url.searchParams.get("error") === "access_denied") {
         url.searchParams.delete("error");
-        router.replace(
-          `${url.pathname}${url.search}${url.hash}` as Route,
-          { scroll: false }
-        );
+        router.replace(`${url.pathname}${url.search}${url.hash}` as Route, {
+          scroll: false,
+        });
       }
       setLoading(true);
 
@@ -69,10 +68,9 @@ export function PasswordSignInForm({
                 type: "email-verification",
               });
             toast.add({
-              description:
-                resendError
-                  ? "Enter the verification code, or resend it from the verification page."
-                  : "A verification code was sent to your email. Enter it to verify your account.",
+              description: resendError
+                ? "Enter the verification code, or resend it from the verification page."
+                : "A verification code was sent to your email. Enter it to verify your account.",
               title: "Email verification required",
               type: "warning",
             });

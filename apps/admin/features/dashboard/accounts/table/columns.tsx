@@ -8,9 +8,9 @@ import {
 } from "@workspace/ui/components/avatar";
 import { Badge } from "@workspace/ui/components/badge";
 import { Checkbox } from "@workspace/ui/components/checkbox";
+import { DataTableColumnHeader } from "@workspace/ui/components/data-table/data-table-column-header";
+import type { TDataTableFeatures } from "@workspace/ui/components/data-table/data-table-features";
 import { format, isValid } from "date-fns";
-import { DataTableColumnHeader } from "@/components/ui/data-table/data-table-column-header";
-import type { TDataTableFeatures } from "@/components/ui/data-table/data-table-features";
 import { AccountActions } from "./actions";
 import type { Account } from "./index";
 

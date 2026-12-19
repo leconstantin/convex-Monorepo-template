@@ -30,7 +30,10 @@ export default function proxy(request: NextRequest) {
 
   // 3. If LOGGED IN → prevent accessing auth routes
   if (session && isAuthPage) {
-    if (path === "/login" && url.searchParams.get("error") === "access_denied") {
+    if (
+      path === "/login" &&
+      url.searchParams.get("error") === "access_denied"
+    ) {
       return NextResponse.next();
     }
     return NextResponse.redirect(new URL("/", request.url));

@@ -1,6 +1,6 @@
 import { ConvexError, v } from "convex/values";
-import { mutation, query } from "../_generated/server";
 import type { MutationCtx } from "../_generated/server";
+import { mutation, query } from "../_generated/server";
 import { authComponent } from "./comp";
 
 type AppName = "admin" | "employee";
@@ -45,13 +45,13 @@ export const getRoleAppAccess = query({
     }
 
     const configured = await ctx.db.query("roleAppAccess").collect();
-    const configuredByRole = new Map(configured.map((item) => [item.role, item.apps]));
+    const configuredByRole = new Map(
+      configured.map((item) => [item.role, item.apps])
+    );
 
     return (["admin", "employee", "pending"] as const).map((role) => ({
       role,
-      apps:
-        configuredByRole.get(role) ??
-        defaultAccess[role],
+      apps: configuredByRole.get(role) ?? defaultAccess[role],
     }));
   },
 });
@@ -67,10 +67,8 @@ export const getCurrentAppAccess = query({
     }
 
     const role = normalizeRole(user.role);
-    if (role === "admin") {
-      if (args.app === "admin") {
-        return true;
-      }
+    if (role === "admin" && args.app === "admin") {
+      return true;
     }
 
     const configured = await ctx.db
@@ -84,7 +82,11 @@ export const getCurrentAppAccess = query({
 
 export const updateRoleAppAccess = mutation({
   args: {
-    role: v.union(v.literal("admin"), v.literal("employee"), v.literal("pending")),
+    role: v.union(
+      v.literal("admin"),
+      v.literal("employee"),
+      v.literal("pending")
+    ),
     apps: v.array(v.union(v.literal("admin"), v.literal("employee"))),
   },
   handler: async (ctx, args) => {

@@ -1,5 +1,5 @@
+import { toast } from "@workspace/ui/components/toast";
 import { ConvexError } from "convex/values";
-import { toast } from "@/components/ui/toast";
 
 export function handleMutationError(
   error: unknown,
