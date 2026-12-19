@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 
 const publicRoutes = ["/report"];
 
-const authRoutes = ["/login", "/signup"];
+const authRoutes = ["/login", "/signup", "/verify-email"];
 
 export default function proxy(request: NextRequest) {
   const url = request.nextUrl;
@@ -12,8 +12,7 @@ export default function proxy(request: NextRequest) {
 
   const session = getSessionCookie(request);
 
-  const isStart =
-    path.startsWith("/signup") || path.startsWith("/reset-password");
+  const isStart = path.startsWith("/reset-password");
 
   const isPublic = publicRoutes.includes(path) || isStart;
 
@@ -31,6 +30,9 @@ export default function proxy(request: NextRequest) {
 
   // 3. If LOGGED IN → prevent accessing auth routes
   if (session && isAuthPage) {
+    if (path === "/login" && url.searchParams.get("error") === "access_denied") {
+      return NextResponse.next();
+    }
     return NextResponse.redirect(new URL("/", request.url));
   }
 

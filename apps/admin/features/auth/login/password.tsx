@@ -6,6 +6,8 @@ import { Button } from "@workspace/ui/components/button";
 import { Field, FieldError, FieldLabel } from "@workspace/ui/components/field";
 import { Input } from "@workspace/ui/components/input";
 import { Spinner } from "@workspace/ui/components/spinner";
+import { useRouter } from "next/navigation";
+import type { Route } from "next";
 import { useState } from "react";
 import { z } from "zod";
 import { toast } from "@workspace/ui/components/toast";
@@ -25,6 +27,7 @@ export function PasswordSignInForm({
   onSuccess?: () => void;
 } = {}) {
   const [isLoading, setLoading] = useState(false);
+  const router = useRouter();
 
   const form = useForm({
     defaultValues: {
@@ -43,6 +46,34 @@ export function PasswordSignInForm({
         });
 
         if (error) {
+          const errorCode =
+            typeof error === "object" && error && "code" in error
+              ? String(error.code)
+              : "";
+          const isEmailNotVerified =
+            errorCode === "EMAIL_NOT_VERIFIED" ||
+            error.message?.toLowerCase().includes("email not verified");
+
+          if (isEmailNotVerified) {
+            const { error: resendError } =
+              await authClient.emailOtp.sendVerificationOtp({
+                email: value.email,
+                type: "email-verification",
+              });
+            toast.add({
+              description:
+                resendError
+                  ? "Enter the verification code, or resend it from the verification page."
+                  : "A verification code was sent to your email. Enter it to verify your account.",
+              title: "Email verification required",
+              type: "warning",
+            });
+            router.push(
+              `/verify-email?email=${encodeURIComponent(value.email)}` as Route
+            );
+            return;
+          }
+
           toast.add({
             description: error.message || "Invalid username/email or password",
             title: "Sign-in failed",

@@ -20,7 +20,7 @@ export default function EmployeesPage() {
           New
         </Button>
       </PageHeader>
-      <div className="container flex h-full flex-col gap-6">
+      <div className="container flex h-full flex-col pt-10 gap-6">
         <OverviewTable />
       </div>
     </>

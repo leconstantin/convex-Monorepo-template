@@ -1,6 +1,5 @@
 "use client";
 
-import { GradientAvatar } from "@outpacelabs/avatars";
 import { api } from "@v1/backend/convex/_generated/api";
 import {
   Avatar,
@@ -159,17 +158,14 @@ export function UserAvatar({
         <CardTitle>Your avatar</CardTitle>
         <CardDescription>This is your profile image</CardDescription>
         <CardAction className="relative">
-          {preview || currentAvatar ? (
-            <Avatar className="relative z-0 size-20">
-              <AvatarImage
-                alt={displayName}
-                src={preview ?? currentAvatar ?? undefined}
-              />
-              <AvatarFallback>{initials || "USER"}</AvatarFallback>
-            </Avatar>
-          ) : (
-            <GradientAvatar seed="07yitm4" size={80} />
-          )}
+          <Avatar className="relative z-0 size-20">
+            <AvatarImage
+              alt={displayName}
+              src={preview ?? currentAvatar ?? undefined}
+            />
+            <AvatarFallback>{initials || "USER"}</AvatarFallback>
+          </Avatar>
+
           <div className="absolute right-0 bottom-0 z-10">
             <Button
               aria-label={currentAvatar ? "Change avatar" : "Add avatar"}

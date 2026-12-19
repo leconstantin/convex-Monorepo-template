@@ -21,17 +21,21 @@ import type { TDataTableFeatures } from "./data-table-features";
 import { DataTableFeatures } from "./data-table-features";
 import { DataTablePagination } from "./data-table-pagination";
 import { DataTableViewOptions } from "./view-options";
+import { useFilters } from "@/lib/nuqs-params";
 
 interface DataTableProps<TData extends RowData> {
   columns: ColumnDef<TDataTableFeatures, TData>[];
   data: TData[];
+  searchColumn?: string;
 }
 
 export function DataTable<TData extends RowData>({
   columns,
   data,
   children,
+  searchColumn,
 }: DataTableProps<TData> & { children?: React.ReactNode }) {
+  const [{ q }] = useFilters();
   const [rowSelection, setRowSelection] = React.useState({});
   const [columnVisibility, setColumnVisibility] =
     React.useState<ColumnVisibilityState>({});
@@ -58,6 +62,24 @@ export function DataTable<TData extends RowData>({
     },
   });
 
+  React.useEffect(() => {
+    setColumnFilters((currentFilters) => {
+      const nextFilters = q.trim() && searchColumn
+        ? [{ id: searchColumn, value: q.trim() }]
+        : [];
+      if (
+        currentFilters.length === nextFilters.length &&
+        currentFilters.every(
+          (filter, index) =>
+            filter.id === nextFilters[index]?.id &&
+            filter.value === nextFilters[index]?.value
+        )
+      ) {
+        return currentFilters;
+      }
+      return nextFilters;
+    });
+  }, [q, searchColumn]);
   return (
     <>
       <div className="flex flex-wrap items-center gap-4">

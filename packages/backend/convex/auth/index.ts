@@ -42,7 +42,7 @@ export const createAuthOptions = (ctx: GenericCtx<DataModel>) => {
     user: ["create", "list", "set-role", "ban", "delete", "update", "get"],
     session: ["list", "revoke", "delete"],
   });
-  const memberRole = accountControl.newRole({
+  const employeeRole = accountControl.newRole({
     user: ["list"],
   });
   const pendingRole = accountControl.newRole({});
@@ -177,7 +177,7 @@ export const createAuthOptions = (ctx: GenericCtx<DataModel>) => {
         ac: accountControl,
         roles: {
           admin: adminRole,
-          user: memberRole,
+          employee: employeeRole,
           pending: pendingRole,
         },
       }),

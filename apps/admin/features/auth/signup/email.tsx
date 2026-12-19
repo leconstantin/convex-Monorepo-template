@@ -12,12 +12,13 @@ import {
   InputGroupInput,
 } from "@workspace/ui/components/input-group";
 import { Spinner } from "@workspace/ui/components/spinner";
+import { toast } from "@workspace/ui/components/toast";
 import { isPasswordCompromised } from "better-auth/plugins/haveibeenpwned";
 import { EyeIcon, EyeOffIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
+import type { Route } from "next";
 import { useState } from "react";
 import { z } from "zod";
-import { toast } from "@workspace/ui/components/toast";
 import { authClient } from "@/lib/auth-client";
 
 const formSchema = z.object({
@@ -82,7 +83,9 @@ export function EmailSignUp() {
           type: "success",
         });
 
-        router.push(`/signup/email?email=${encodeURIComponent(value.email)}`);
+        router.push(
+          `/verify-email?email=${encodeURIComponent(value.email)}` as Route
+        );
       } catch (error) {
         toast.add({
           description:

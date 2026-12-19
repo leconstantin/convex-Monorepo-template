@@ -6,7 +6,13 @@ import Footer from "@/features/footer";
 export const metadata: Metadata = {
   title: "Login",
 };
-export default function LoginPage() {
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string }>;
+}) {
+  const params = await searchParams;
+  const accessDenied = params.error === "access_denied";
   return (
     <div className="relative flex min-h-dvh w-full items-center justify-center py-12">
       <div className="flex w-full max-w-100 flex-col items-center gap-8 px-4">
@@ -21,6 +27,11 @@ export default function LoginPage() {
           {"  "}on {siteConfig.name}
         </p>
         <div className="flex w-full flex-col gap-4">
+          {accessDenied ? (
+            <p className="text-destructive text-center text-sm" role="alert">
+              Your role does not have access to this application.
+            </p>
+          ) : null}
           <PasswordSignInForm />
           <Link
             className="text-muted-foreground mt-2 text-center"

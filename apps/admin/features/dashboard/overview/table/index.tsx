@@ -10,17 +10,13 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@workspace/ui/components/empty";
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@workspace/ui/components/input-group";
 import { Spinner } from "@workspace/ui/components/spinner";
 import { useQuery } from "convex-helpers/react/cache/hooks";
-import { PlusIcon, SearchIcon, UserRoundPlusIcon } from "lucide-react";
+import { PlusIcon, UserRoundPlusIcon } from "lucide-react";
 import Link from "next/link";
 import { DataTable } from "@/components/ui/data-table";
 import { columns } from "./columns";
+import { SearchBar } from "../../_shared/search";
 
 export default function OverviewTable() {
   const employees = useQuery(api.admin.employees.q.list);
@@ -57,13 +53,8 @@ export default function OverviewTable() {
   }
 
   return (
-    <DataTable columns={columns} data={employees ?? []}>
-      <InputGroup className="max-w-sm rounded-lg">
-        <InputGroupInput placeholder="Search..." />
-        <InputGroupAddon>
-          <SearchIcon />
-        </InputGroupAddon>
-      </InputGroup>
+    <DataTable columns={columns} data={employees ?? []} searchColumn="name">
+     <SearchBar />
     </DataTable>
   );
 }

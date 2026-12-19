@@ -7,6 +7,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@workspace/ui/components/sidebar";
+import { cn } from "cn";
 import type { LucideIcon } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
@@ -14,6 +15,7 @@ import Link from "next/link";
 export function NavMain({
   items,
   pathname,
+  className
 }: {
   items: {
     title: string;
@@ -21,9 +23,10 @@ export function NavMain({
     icon?: LucideIcon;
   }[];
   pathname: string;
+  className?: string
 }) {
   return (
-    <SidebarGroup>
+    <SidebarGroup className={cn(className)}>
       <SidebarGroupContent className="flex flex-col gap-2">
         <SidebarMenu>
           {items.map((item) => (

@@ -4,6 +4,7 @@ import {
   createFilteredRowModel,
   createPaginatedRowModel,
   createSortedRowModel,
+  filterFn_includesString,
   rowPaginationFeature,
   rowSelectionFeature,
   rowSortingFeature,
@@ -12,6 +13,9 @@ import {
 export const DataTableFeatures = tableFeatures({
   columnFilteringFeature,
   columnVisibilityFeature,
+  filterFns: {
+    includesString: filterFn_includesString,
+  },
   filteredRowModel: createFilteredRowModel(),
   paginatedRowModel: createPaginatedRowModel(),
   rowPaginationFeature,

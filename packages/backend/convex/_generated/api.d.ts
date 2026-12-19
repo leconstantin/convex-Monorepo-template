@@ -10,6 +10,7 @@
 
 import type * as admin_employees_m from "../admin/employees/m.js";
 import type * as admin_employees_q from "../admin/employees/q.js";
+import type * as auth_appAccess from "../auth/appAccess.js";
 import type * as auth_comp from "../auth/comp.js";
 import type * as auth_email from "../auth/email.js";
 import type * as auth_index from "../auth/index.js";
@@ -32,6 +33,7 @@ import type {
 declare const fullApi: ApiFromModules<{
   "admin/employees/m": typeof admin_employees_m;
   "admin/employees/q": typeof admin_employees_q;
+  "auth/appAccess": typeof auth_appAccess;
   "auth/comp": typeof auth_comp;
   "auth/email": typeof auth_email;
   "auth/index": typeof auth_index;

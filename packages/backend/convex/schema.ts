@@ -8,4 +8,8 @@ export default defineSchema({
     jobTitle: v.string(),
     department: v.string(),
   }).index("by_email", ["email"]),
+  roleAppAccess: defineTable({
+    role: v.string(),
+    apps: v.array(v.union(v.literal("admin"), v.literal("employee"))),
+  }).index("by_role", ["role"]),
 });

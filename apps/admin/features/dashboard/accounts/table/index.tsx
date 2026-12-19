@@ -5,12 +5,18 @@ import { useCallback, useEffect, useState } from "react";
 import { DataTable } from "@/components/ui/data-table";
 import { toast } from "@/components/ui/toast";
 import { authClient } from "@/lib/auth-client";
+import { CreateAccountDialog } from "../create-account-dialog";
+import { AppAccessSheet } from "../app-access-sheet";
 import { columns } from "./columns";
+import { SearchBar } from "../../_shared/search";
 
 export type Account = {
   id: string;
   name: string;
   email: string;
+  image?: string | null;
+  emailVerified?: boolean;
+  createdAt?: number | string | Date;
   role?: string;
   banned?: boolean | null;
   banReason?: string | null;
@@ -57,5 +63,9 @@ export default function AccountsTable() {
     );
   }
 
-  return <DataTable columns={columns} data={accounts} />;
+  return (
+    <DataTable columns={columns} data={accounts} searchColumn="name">
+    <SearchBar />
+    </DataTable>
+  );
 }

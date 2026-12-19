@@ -34,6 +34,7 @@ export const columns = columnHelper.columns([
     enableHiding: false,
   }),
   columnHelper.accessor("name", {
+    filterFn: "includesString",
     header: ({ column }) => (
       <DataTableColumnHeader column={column} title="Name" />
     ),

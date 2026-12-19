@@ -7,29 +7,41 @@ import {
   InputOTPSlot,
 } from "@workspace/ui/components/input-otp";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
+import type { Route } from "next";
+import { useState } from "react";
 import Footer from "@/features/footer";
 import { authClient } from "@/lib/auth-client";
 
-function VerifyEmailForm() {
+export function VerifyEmailForm() {
   const router = useRouter();
   const email = useSearchParams().get("email") ?? "";
   const [otp, setOtp] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [isResending, setIsResending] = useState(false);
+  const [success, setSuccess] = useState("");
 
   const resendOtp = async () => {
+    if (!email) {
+      setError("No email address was provided. Return to sign in and try again.");
+      return;
+    }
     setError("");
+    setSuccess("");
+    setIsResending(true);
     const { error: resendError } =
       await authClient.emailOtp.sendVerificationOtp({
         email,
         type: "email-verification",
       });
+    setIsResending(false);
     if (resendError) {
       setError(
         resendError.message ?? "Could not resend the verification code."
       );
+      return;
     }
+    setSuccess("A new verification code was sent.");
   };
 
   const verifyOtp = async () => {
@@ -48,7 +60,7 @@ function VerifyEmailForm() {
       setError(verifyError.message ?? "The verification code is invalid.");
       return;
     }
-    router.push("/login");
+    router.push("/login" as Route);
   };
 
   return (
@@ -74,6 +86,11 @@ function VerifyEmailForm() {
               {error}
             </p>
           ) : null}
+          {success ? (
+            <p className="text-sm text-green-600" role="status">
+              {success}
+            </p>
+          ) : null}
           <Button
             className="w-full rounded-xl"
             disabled={isLoading || otp.length !== 6}
@@ -84,22 +101,15 @@ function VerifyEmailForm() {
           </Button>
           <Button
             className="text-muted-foreground"
+            disabled={isResending || !email}
             onClick={resendOtp}
             variant="ghost"
           >
-            Resend code
+            {isResending ? "Sending..." : "Resend code"}
           </Button>
         </div>
         <Footer />
       </div>
     </div>
-  );
-}
-
-export default function SignUpEmailPage() {
-  return (
-    <Suspense fallback={null}>
-      <VerifyEmailForm />
-    </Suspense>
   );
 }
