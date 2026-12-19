@@ -3,17 +3,19 @@ import {
   SidebarInset,
   SidebarProvider,
 } from "@workspace/ui/components/sidebar";
+import { fetchQuery } from "convex/nextjs";
 import { redirect } from "next/navigation";
 import MobileHeader from "@/features/dashboard/_shared/mobile-header";
 import { AppSidebar } from "@/features/dashboard/_shared/sidebar";
-import { fetchAuthQuery, isAuthenticated } from "@/lib/auth-server";
+import { getToken, isAuthenticated } from "@/lib/auth-server";
 export default async function AdminLayout(props: LayoutProps<"/">) {
   if (!(await isAuthenticated())) {
     redirect("/login");
   }
-  const hasAccess = await fetchAuthQuery(
+  const hasAccess = await fetchQuery(
     api.auth.appAccess.getCurrentAppAccess,
-    { app: "employee" }
+    { app: "employee" },
+    { token: await getToken() }
   );
   if (!hasAccess) {
     redirect("/login?error=access_denied");
